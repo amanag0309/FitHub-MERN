@@ -131,7 +131,7 @@ const startServer = async () => {
     }
     
     // Start the server
-    server = shreeApp.listen(PORT, () => {
+    server = shreeApp.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Backend server started on port ${PORT}`);
       console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
       console.log(`📡 Health check: http://localhost:${PORT}/health`);
