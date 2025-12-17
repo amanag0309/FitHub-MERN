@@ -118,38 +118,28 @@ shreeApp.use((err, req, res, next) => {
 // Define the port to listen on
 const PORT = process.env.PORT || 5000;
 
-// Start server after database connection attempt
-const startServer = async () => {
+// 🚀 START SERVER IMMEDIATELY (Render requirement)
+server = shreeApp.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Backend server started on port ${PORT}`);
+  console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+});
+// 🔄 Connect to MongoDB AFTER server start (non-blocking)
+(async () => {
   try {
-    // Attempt to connect to database first
-    console.log('🔄 Initializing database connection...');
+    console.log('🔄 Connecting to database...');
     const dbConnected = await connectToMongoDatabase();
-    
-    if (!dbConnected) {
-      console.warn('⚠️  Database connection failed, but starting server anyway...');
-      console.warn('⚠️  API will return 503 errors for database operations until connection is established.');
-    }
-    
-    // Start the server
-    server = shreeApp.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 Backend server started on port ${PORT}`);
-      console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`📡 Health check: http://localhost:${PORT}/health`);
-      console.log(`🔗 API Base: http://localhost:${PORT}/api`);
-      if (dbConnected) {
-        console.log(`✅ Database: Connected`);
-      } else {
-        console.log(`⚠️  Database: Not connected (will retry automatically)`);
-      }
-    });
-  } catch (error) {
-    console.error('❌ Failed to start server:', error);
-    process.exit(1);
-  }
-};
 
-// Start the server
-startServer();
+    if (dbConnected) {
+      console.log('✅ Database connected');
+    } else {
+      console.warn('⚠️ Database not connected');
+    }
+  } catch (err) {
+    console.error('❌ Database connection error:', err);
+  }
+})();
+
+
 
 // Graceful shutdown handling
 const gracefulShutdown = async (signal) => {
