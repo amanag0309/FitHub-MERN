@@ -116,9 +116,9 @@ shreeApp.use((err, req, res, next) => {
 });
 
 // Define the port to listen on
-const PORT = Number(process.env.PORT || 5000);
+const PORT = process.env.PORT || 5000;
 
-// 🚀 START SERVER (Render compatible)
+// 🚀 git push origin mainTART SERVER (Render compatible)
 server = shreeApp.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
   console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
