@@ -116,11 +116,11 @@ shreeApp.use((err, req, res, next) => {
 });
 
 // Define the port to listen on
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT || 5000);
 
-// 🚀 START SERVER IMMEDIATELY (Render requirement)
-server = shreeApp.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 Backend server started on port ${PORT}`);
+// 🚀 START SERVER (Render compatible)
+server = shreeApp.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
   console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
 });
 // 🔄 Connect to MongoDB AFTER server start (non-blocking)
