@@ -14,41 +14,16 @@ let server = null;
 
 // 1. Enable Cross-Origin Resource Sharing (CORS)
 // This allows your frontend to make requests to your backend
-const allowedOrigins = [
-  'http://localhost:3000',
-  'http://localhost:3001',
-  'https://fithub-frontend-2hiw.onrender.com',
-  'http://fithub-frontend-2hiw.onrender.com',
-  process.env.FRONTEND_URL,
-  process.env.FRONTEND_URL?.startsWith('http') ? 
-    process.env.FRONTEND_URL : 
-    `https://${process.env.FRONTEND_URL}`
-].filter(Boolean);
-
-// Simple CORS configuration for development
-shreeApp.use((req, res, next) => {
-  // Allow all origins in development
-  if (process.env.NODE_ENV !== 'production') {
-    res.header('Access-Control-Allow-Origin', '*');
-  } else {
-    // In production, only allow specific origins
-    const origin = req.headers.origin;
-    if (allowedOrigins.includes(origin)) {
-      res.header('Access-Control-Allow-Origin', origin);
-    }
-  }
-  
-  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  res.header('Access-Control-Allow-Credentials', 'true');
-  
-  // Handle preflight requests
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-  
-  next();
-});
+shreeApp.use(
+  cors({
+    origin: [
+      'http://localhost:3000',
+      'https://fithub-mern-1-kjuj.onrender.com',
+    ],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
 
 // 2. Enable express to parse JSON in request bodies
 shreeApp.use(express.json({ extended: false, limit: '10mb' }));
