@@ -115,29 +115,27 @@ shreeApp.use((err, req, res, next) => {
   });
 });
 
-// Define the port to listen on
+// ✅ Render-safe PORT handling
 const PORT = process.env.PORT || 5000;
 
-// 🚀 git push origin mainTART SERVER (Render compatible)
-server = shreeApp.listen(PORT, () => {
+// ✅ START SERVER (ONLY ONCE)
+ server = shreeApp.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`🌍 Environment: ${process.env.NODE_ENV || 'production'}`);
 });
-// 🔄 Connect to MongoDB AFTER server start (non-blocking)
+
+// ✅ Connect to MongoDB AFTER server starts
 (async () => {
   try {
     console.log('🔄 Connecting to database...');
-    const dbConnected = await connectToMongoDatabase();
-
-    if (dbConnected) {
-      console.log('✅ Database connected');
-    } else {
-      console.warn('⚠️ Database not connected');
-    }
+    await connectToMongoDatabase();
+    console.log('✅ Database connected');
   } catch (err) {
     console.error('❌ Database connection error:', err);
   }
 })();
+
+
 
 
 
