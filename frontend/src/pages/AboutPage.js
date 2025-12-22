@@ -49,7 +49,11 @@ const AboutPage = () => {
                 <section className="founder-section">
                     <div className="founder-content">
                         <div className="founder-image-wrapper">
-                            <div className="founder-placeholder">👤</div>
+                            <img
+                                src="/images/aman.jpg"
+                                alt="Aman Agarwal"
+                                className="founder-image"
+                            />
                         </div>
                         <div className="founder-info">
                             <h2 className="section-title">Meet the Founder</h2>
@@ -57,7 +61,7 @@ const AboutPage = () => {
                             <p className="founder-bio">
                                 FitHub was founded by <strong>Aman Agarwal</strong>, a fitness enthusiast with a vision to make 
                                 high-quality exercise guidance and resources accessible to everyone. From a simple idea to a comprehensive 
-                                platform, Shrikrishna's dedication is the driving force behind our commitment to your health and wellness journey.
+                                platform, Aman's dedication is the driving force behind our commitment to your health and wellness journey.
                             </p>
                             <div className="founder-quote">
                                 <p>"Fitness is not about being better than someone else. It's about being better than you used to be."</p>
