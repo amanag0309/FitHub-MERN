@@ -37,13 +37,13 @@ const ContactPage = () => {
         {
             icon: '📍',
             title: 'Address',
-            info: 'Mumbai, Maharashtra, India',
+            info: 'Jhansi, Uttar Pradesh, India',
             detail: '123 Fitness Street, Health City'
         },
         {
             icon: '✉️',
             title: 'Email',
-            info: 'shrikrishna.patel04@gmail.com',
+            info: 'amanag0309@gmail.com',
             detail: 'We respond within 24 hours'
         },
         {
